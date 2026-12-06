@@ -1,0 +1,9 @@
+# Compilacion de NetBeans/Ant (se regenera al compilar)
+build/
+
+# Configuracion local de NetBeans
+nbproject/private/
+
+# Archivos de datos que genera la app al ejecutarse
+*.txt
+!dist/README.TXT

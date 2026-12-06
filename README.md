@@ -1,62 +1,68 @@
-# Proyecto Tienda Deportiva (Java)
+# VirtualSport: tienda deportiva en Java
 
-Este proyecto es una aplicación desarrollada en **Java** que simula el funcionamiento básico de una **tienda deportiva**, permitiendo la gestión de productos, clientes y ventas.
+Aplicación de escritorio con interfaz gráfica (**Java Swing**) que simula una tienda virtual de ropa y calzado deportivo. El usuario consulta el catálogo, se registra, inicia sesión, arma su carrito y paga en efectivo o con tarjeta. Al final la aplicación genera la factura.
 
-Fue creado como **proyecto académico**, utilizando **Java puro** y el entorno de desarrollo **NetBeans**, con el objetivo de reforzar los fundamentos de programación.
+Proyecto académico de Programación, Ingeniería de Sistemas, Universidad Popular del Cesar.
 
----
+![Pantalla de inicio](docs/capturas/inicio.png)
 
-## Descripción
+## Funcionalidades
 
-La aplicación permite administrar una tienda deportiva mediante un sistema sencillo, estructurado por clases y ejecutado desde consola o entorno Java.
+- **Catálogo** de ropa y calzado con precio, referencia y selección de talla. Sin iniciar sesión se puede ver el catálogo, pero no comprar.
+- **Registro e inicio de sesión** de usuarios.
+- **Carrito de compras:** agregar productos, eliminarlos y calcular el total con IVA.
+- **Pago** en efectivo o con tarjeta crédito/débito, con validación de los datos del comprador y de la tarjeta.
+- **Factura** de la compra y registro de las ventas.
 
-El proyecto aplica conceptos fundamentales como:
-- Programación Orientada a Objetos (POO)
-- Estructuras de control
-- Manejo de datos
-- Organización modular del código en Java
+| Catálogo de calzado | Carrito y pago |
+|---|---|
+| ![Catálogo de calzado](docs/capturas/catalogo-calzado.png) | ![Carrito y pago](docs/capturas/carrito.png) |
 
----
+## Arquitectura
 
-## Estructura del proyecto
-Proyecto-TiendaDeportiva-Java/
-├── src/ # Código fuente en Java
-├── nbproject/ # Configuración del proyecto (NetBeans)
-├── build.xml # Script de compilación (Ant)
-├── manifest.mf # Archivo de configuración del JAR
-└── dist/ # Archivos compilados (JAR)
+El código sigue el patrón **MVC**:
 
----
+```
+src/
+├── CONTROLADOR/   Punto de entrada (Inicial.java)
+├── MODELO/        Clases de dominio (Productos, Usuario, Persona, Pago, Tarjeta)
+│                  y acceso a archivos (ArchivoUsuario, ArchivoCarrito, ArchivoVentas)
+├── VISTA/         Ventanas Swing (JFrame) diseñadas con el editor de NetBeans
+└── images/        Imágenes de la interfaz y de los productos
+```
+
+**Persistencia:** los datos se guardan en archivos de texto que la aplicación crea en la carpeta desde donde se ejecuta: `UsuariosRegistrados.txt`, `Carrito.txt` y `Ventas.txt`.
+
+**Conceptos aplicados:** programación orientada a objetos (herencia `Tarjeta extends Pago`, la interfaz `Registrable`, encapsulamiento), manejo de archivos con `FileReader`/`FileWriter`, validación con expresiones regulares y eventos de Swing.
 
 ## Requisitos
 
-- **Java JDK 21 o superior**
+- **Java 22 o superior** (JDK o JRE).
 
-📥 Descarga del JDK:  
-https://www.oracle.com/java/technologies/downloads/
+## Cómo ejecutarlo
 
----
+**Opción 1: el JAR ya compilado**
 
-## Ejecución del proyecto
+```bash
+git clone https://github.com/RigoMarquez/ProyectoTiendaVirtual.git
+cd ProyectoTiendaVirtual
+java -jar dist/PROYECTO.jar
+```
 
-1. Accede a la carpeta `dist`
-2. Ejecuta el archivo `PROYECTO.jar` haciendo doble clic  
+En Windows también puedes abrir `dist/PROYECTO.jar` con doble clic. La carpeta `dist/lib/` debe quedar junto al JAR, porque contiene `AbsoluteLayout.jar`, que usan las ventanas.
 
-> También puede ejecutarse desde NetBeans importando el proyecto.
+**Opción 2: desde NetBeans**
 
----
+Abre la carpeta como proyecto (*File → Open Project*) y ejecútalo. La clase principal es `CONTROLADOR.Inicial`.
 
-## Tecnologías utilizadas
+## Tecnologías
 
-- Java
-- NetBeans
-- Apache Ant
+Java · Swing · NetBeans · Apache Ant
 
----
+## Nota
 
-## 👨‍💻 Autor
+Las imágenes de productos son de marcas comerciales y se usan solo con fines académicos.
 
-**Rigoberto Márquez Fernández**  
-Proyecto académico desarrollado en Java.
+## Autor
 
----
+**Rigoberto Márquez Fernández**: [github.com/RigoMarquez](https://github.com/RigoMarquez)
